@@ -119,7 +119,37 @@
             }
           ]
         }
-      ]
+      ],
+      "microWalkthrough": [
+        {
+          "id": "anatomy",
+          "label": "Anatomy",
+          "question": "What makes a write an ordered log record?",
+          "badge": "Illustrative \u00b7 write blue = 7"
+        },
+        {
+          "id": "transform",
+          "label": "Strategy",
+          "question": "Why append before acknowledging the write?",
+          "badge": "Illustrative \u00b7 write blue = 7"
+        },
+        {
+          "id": "artifact",
+          "label": "Dissect",
+          "question": "Which source tokens become which record fields?",
+          "badge": "Illustrative \u00b7 write blue = 7"
+        },
+        {
+          "id": "handoff",
+          "label": "Handoff",
+          "question": "How does this record become replication input?",
+          "badge": "Illustrative \u00b7 write blue = 7"
+        }
+      ],
+      "handoffTo": {
+        "moduleId": "replica",
+        "label": "Follow record 42 into replica quorum"
+      }
     },
     {
       "id": "replica",

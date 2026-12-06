@@ -34,6 +34,8 @@ export interface ModuleSpec {
     example: Claim;
     insight: Claim;
   };
+  microWalkthrough?: Array<{ id: string; label: string; question: string; badge?: string }>;
+  handoffTo?: { moduleId: string; label: string };
   whatIf?: WhatIfControl[];
 }
 
@@ -115,6 +117,7 @@ export interface BreadcrumbItem {
 }
 
 export interface ExplorerState {
+  microStep: Record<string, number>;
   revision: number;
   mode: ExplorerMode;
   view: ViewMode;
@@ -130,6 +133,7 @@ export interface ExplorerState {
 }
 
 export type ExplorerCommand =
+  | { type: "micro/step"; moduleId: string; index: number }
   | { type: "mode/set"; mode: ExplorerMode }
   | { type: "view/set"; view: ViewMode }
   | { type: "focus/set"; ids: string[]; openMicro?: boolean }

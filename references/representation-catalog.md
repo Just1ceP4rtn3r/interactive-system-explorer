@@ -18,3 +18,6 @@ Choose the minimum renderer that explains the mechanism. All runtime resources m
 | GSAP | https://github.com/greensock/GSAP custom license | Strong timelines; not strict OSS baseline |
 
 Use SVG lifelines for sequence causality, SVG state nodes for transitions, CSS perspective/translateZ for separated planes, Canvas/D3 for numerical traces, and paired ablation views for matched counterfactuals. Native Web Animations and a single bus clock avoid extra motion dependencies. Runtime inline module scripts with no imports work under file:// in Chromium; external module URLs may fail CORS. Verify the actual delivered artifact.
+
+## Concept-to-artifact walkthrough
+For abstract protagonists, use one case throughout: annotated anatomy → transformation pipeline and naive contrast → interactive source-token/field dissector → downstream input map. Combine two related questions for a three-step walkthrough when useful. Supporting modules need only context. Compose .ie-anatomy-grid, .ie-transform-flow, .ie-artifact-card, .ie-compare-split and .ie-handoff-bar; keep the first diagram above the fold. microWalkthrough declares the labels/questions, state.microStep[moduleId] selects the plugin diagram, and handoffTo links the next responsibility. A step-title change alone is not a mechanism change.

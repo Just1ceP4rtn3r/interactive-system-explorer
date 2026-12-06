@@ -1,7 +1,7 @@
 import type {ExplorerSpec,ExplorerState,ExplorerCommand,ExplorerBus} from './types';
 export function createBus(spec:ExplorerSpec):ExplorerBus{
  const defaults=()=>Object.fromEntries(spec.modules.map(m=>[m.id,Object.fromEntries((m.whatIf||[]).map(c=>[c.key,c.defaultValue]))]));
- let state:ExplorerState={revision:0,mode:'guided',view:'macro',focus:[],traceModuleId:null,chapterId:spec.chapters[0].id,caseId:spec.cases[0].id,variantId:spec.cases[0].defaultVariantId,stepIndex:0,playing:false,whatIf:defaults(),breadcrumb:[]};
+ let state:ExplorerState={microStep:Object.fromEntries(spec.modules.map(m=>[m.id,0])),revision:0,mode:'guided',view:'macro',focus:[],traceModuleId:null,chapterId:spec.chapters[0].id,caseId:spec.cases[0].id,variantId:spec.cases[0].defaultVariantId,stepIndex:0,playing:false,whatIf:defaults(),breadcrumb:[]};
  const listeners=new Set<(s:Readonly<ExplorerState>)=>void>();
  const bus:ExplorerBus={getState:()=>state,subscribe:f=>{listeners.add(f);return()=>listeners.delete(f)},dispatch(c:ExplorerCommand){
  let s=structuredClone(state);
@@ -9,6 +9,7 @@ export function createBus(spec:ExplorerSpec):ExplorerBus{
  const events=()=>current().variants.find(v=>v.id===s.variantId)!.events;
  const sync=()=>{s.stepIndex=Math.max(0,Math.min(events().length-1,s.stepIndex));s.traceModuleId=events()[s.stepIndex].moduleId;s.focus=[s.traceModuleId]};
  switch(c.type){
+ case 'micro/step':{const steps=spec.modules.find(m=>m.id===c.moduleId)?.microWalkthrough;if(!steps||!Number.isInteger(c.index)||c.index<0||c.index>=steps.length)throw Error('Invalid micro step');s.microStep[c.moduleId]=c.index;break;}
  case 'mode/set':s.mode=c.mode;break;
  case 'view/set':s.view=c.view;if(c.view==='micro'&&!s.focus.length)s.focus=[spec.modules.find(m=>m.role==='protagonist')!.id];break;
  case 'focus/set':s.focus=c.ids;if(c.openMicro)s.view='micro';break;

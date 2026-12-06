@@ -1,0 +1,11 @@
+# Blueprint proposal
+- Core thesis and audience prerequisite
+- Source inventory and provenance boundaries
+- Three to seven modules, roles and typed dependencies
+- Macro / exploded / micro / case / reassembly chapter sequence
+- Per-protagonist mechanism, metaphor and sandbox script
+- Case variants, ordered events and shared playback
+- Counterfactual control → predicted visual consequence
+- Context retention, responsive layout and reduced motion
+- Open design choices requiring alignment
+- Acceptance evidence and output destination

@@ -1,0 +1,559 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "The life of a durable write",
+    "subtitle": "A synthetic distributed KV engine",
+    "thesis": {
+      "text": "Durability emerges from ordering a log append, replication and acknowledgement.",
+      "provenance": "illustrative_scenario"
+    }
+  },
+  "modules": [
+    {
+      "id": "client",
+      "title": "Client",
+      "role": "supporting",
+      "layer": 0,
+      "position": [
+        18,
+        25,
+        0
+      ],
+      "subLayers": [
+        "Input",
+        "Transform",
+        "Output"
+      ],
+      "summary": "A synthetic write travels through Client",
+      "sandbox": {
+        "plugin": "layered-overview",
+        "config": {}
+      },
+      "inspector": {
+        "concept": {
+          "text": "Client is one stage of the write path.",
+          "provenance": "illustrative_scenario"
+        },
+        "mechanism": {
+          "text": "Receive input, apply the local rule, forward the result.",
+          "provenance": "illustrative_scenario"
+        },
+        "example": {
+          "text": "Write key blue with value 7.",
+          "provenance": "illustrative_scenario"
+        },
+        "insight": {
+          "text": "Expose the ordering constraint before optimizing latency.",
+          "provenance": "illustrative_scenario"
+        }
+      },
+      "whatIf": []
+    },
+    {
+      "id": "log",
+      "title": "Durable log",
+      "role": "protagonist",
+      "layer": 1,
+      "position": [
+        48,
+        25,
+        1
+      ],
+      "subLayers": [
+        "Input",
+        "Transform",
+        "Output"
+      ],
+      "summary": "A synthetic write travels through Durable log",
+      "sandbox": {
+        "plugin": "log-cutaway",
+        "config": {}
+      },
+      "inspector": {
+        "concept": {
+          "text": "Durable log is one stage of the write path.",
+          "provenance": "illustrative_scenario"
+        },
+        "mechanism": {
+          "text": "Receive input, apply the local rule, forward the result.",
+          "provenance": "illustrative_scenario"
+        },
+        "example": {
+          "text": "Write key blue with value 7.",
+          "provenance": "illustrative_scenario"
+        },
+        "insight": {
+          "text": "Expose the ordering constraint before optimizing latency.",
+          "provenance": "illustrative_scenario"
+        }
+      },
+      "whatIf": [
+        {
+          "key": "delay",
+          "label": "Delay acknowledgement",
+          "type": "toggle",
+          "defaultValue": false
+        },
+        {
+          "key": "policy",
+          "label": "Replication policy",
+          "type": "select",
+          "defaultValue": "quorum",
+          "options": [
+            {
+              "value": "quorum",
+              "label": "Quorum"
+            },
+            {
+              "value": "all",
+              "label": "All replicas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replica",
+      "title": "Replica quorum",
+      "role": "protagonist",
+      "layer": 2,
+      "position": [
+        78,
+        25,
+        2
+      ],
+      "subLayers": [
+        "Input",
+        "Transform",
+        "Output"
+      ],
+      "summary": "A synthetic write travels through Replica quorum",
+      "sandbox": {
+        "plugin": "sequence-fsm",
+        "config": {}
+      },
+      "inspector": {
+        "concept": {
+          "text": "Replica quorum is one stage of the write path.",
+          "provenance": "illustrative_scenario"
+        },
+        "mechanism": {
+          "text": "Receive input, apply the local rule, forward the result.",
+          "provenance": "illustrative_scenario"
+        },
+        "example": {
+          "text": "Write key blue with value 7.",
+          "provenance": "illustrative_scenario"
+        },
+        "insight": {
+          "text": "Expose the ordering constraint before optimizing latency.",
+          "provenance": "illustrative_scenario"
+        }
+      },
+      "whatIf": [
+        {
+          "key": "delay",
+          "label": "Delay acknowledgement",
+          "type": "toggle",
+          "defaultValue": false
+        },
+        {
+          "key": "policy",
+          "label": "Replication policy",
+          "type": "select",
+          "defaultValue": "quorum",
+          "options": [
+            {
+              "value": "quorum",
+              "label": "Quorum"
+            },
+            {
+              "value": "all",
+              "label": "All replicas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commit",
+      "title": "Commit gate",
+      "role": "protagonist",
+      "layer": 3,
+      "position": [
+        18,
+        69,
+        3
+      ],
+      "subLayers": [
+        "Input",
+        "Transform",
+        "Output"
+      ],
+      "summary": "A synthetic write travels through Commit gate",
+      "sandbox": {
+        "plugin": "predicate-checks",
+        "config": {}
+      },
+      "inspector": {
+        "concept": {
+          "text": "Commit gate is one stage of the write path.",
+          "provenance": "illustrative_scenario"
+        },
+        "mechanism": {
+          "text": "Receive input, apply the local rule, forward the result.",
+          "provenance": "illustrative_scenario"
+        },
+        "example": {
+          "text": "Write key blue with value 7.",
+          "provenance": "illustrative_scenario"
+        },
+        "insight": {
+          "text": "Expose the ordering constraint before optimizing latency.",
+          "provenance": "illustrative_scenario"
+        }
+      },
+      "whatIf": [
+        {
+          "key": "delay",
+          "label": "Delay acknowledgement",
+          "type": "toggle",
+          "defaultValue": false
+        },
+        {
+          "key": "policy",
+          "label": "Replication policy",
+          "type": "select",
+          "defaultValue": "quorum",
+          "options": [
+            {
+              "value": "quorum",
+              "label": "Quorum"
+            },
+            {
+              "value": "all",
+              "label": "All replicas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cache",
+      "title": "Cache comparison",
+      "role": "protagonist",
+      "layer": 4,
+      "position": [
+        48,
+        69,
+        4
+      ],
+      "subLayers": [
+        "Input",
+        "Transform",
+        "Output"
+      ],
+      "summary": "A synthetic write travels through Cache comparison",
+      "sandbox": {
+        "plugin": "ablation-matrix",
+        "config": {}
+      },
+      "inspector": {
+        "concept": {
+          "text": "Cache comparison is one stage of the write path.",
+          "provenance": "illustrative_scenario"
+        },
+        "mechanism": {
+          "text": "Receive input, apply the local rule, forward the result.",
+          "provenance": "illustrative_scenario"
+        },
+        "example": {
+          "text": "Write key blue with value 7.",
+          "provenance": "illustrative_scenario"
+        },
+        "insight": {
+          "text": "Expose the ordering constraint before optimizing latency.",
+          "provenance": "illustrative_scenario"
+        }
+      },
+      "whatIf": [
+        {
+          "key": "delay",
+          "label": "Delay acknowledgement",
+          "type": "toggle",
+          "defaultValue": false
+        },
+        {
+          "key": "policy",
+          "label": "Replication policy",
+          "type": "select",
+          "defaultValue": "quorum",
+          "options": [
+            {
+              "value": "quorum",
+              "label": "Quorum"
+            },
+            {
+              "value": "all",
+              "label": "All replicas"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "from": "client",
+      "to": "log",
+      "kind": "data",
+      "label": "Write"
+    },
+    {
+      "id": "e1",
+      "from": "log",
+      "to": "replica",
+      "kind": "normative",
+      "label": "Write"
+    },
+    {
+      "id": "e2",
+      "from": "replica",
+      "to": "commit",
+      "kind": "decision",
+      "label": "Write"
+    },
+    {
+      "id": "e3",
+      "from": "commit",
+      "to": "cache",
+      "kind": "data",
+      "label": "Write"
+    },
+    {
+      "id": "e4",
+      "from": "cache",
+      "to": "client",
+      "kind": "feedback",
+      "label": "Write"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ch0",
+      "title": "One durable write",
+      "phase": "macro",
+      "view": "macro",
+      "focus": [],
+      "caseId": "write",
+      "stepIndex": 0,
+      "narrative": {
+        "text": "One durable write explains one constraint in the global write path.",
+        "provenance": "illustrative_scenario"
+      }
+    },
+    {
+      "id": "ch1",
+      "title": "Separate responsibilities",
+      "phase": "exploded",
+      "view": "exploded",
+      "focus": [
+        "log"
+      ],
+      "caseId": "write",
+      "stepIndex": 1,
+      "narrative": {
+        "text": "Separate responsibilities explains one constraint in the global write path.",
+        "provenance": "illustrative_scenario"
+      }
+    },
+    {
+      "id": "ch2",
+      "title": "Inside the log",
+      "phase": "micro",
+      "view": "micro",
+      "focus": [
+        "log"
+      ],
+      "caseId": "write",
+      "stepIndex": 2,
+      "narrative": {
+        "text": "Inside the log explains one constraint in the global write path.",
+        "provenance": "illustrative_scenario"
+      }
+    },
+    {
+      "id": "ch3",
+      "title": "Follow the write",
+      "phase": "case",
+      "view": "macro",
+      "focus": [
+        "log"
+      ],
+      "caseId": "write",
+      "stepIndex": 3,
+      "narrative": {
+        "text": "Follow the write explains one constraint in the global write path.",
+        "provenance": "illustrative_scenario"
+      }
+    },
+    {
+      "id": "ch4",
+      "title": "Return to the system",
+      "phase": "macro-return",
+      "view": "assemble",
+      "focus": [
+        "log"
+      ],
+      "caseId": "write",
+      "stepIndex": 4,
+      "narrative": {
+        "text": "Return to the system explains one constraint in the global write path.",
+        "provenance": "illustrative_scenario"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "write",
+      "title": "Write blue=7",
+      "summary": "A synthetic write path",
+      "defaultVariantId": "normal",
+      "variants": [
+        {
+          "id": "normal",
+          "label": "Normal",
+          "events": [
+            {
+              "id": "t0",
+              "time": 0,
+              "title": "Client",
+              "moduleId": "client",
+              "edgeId": "e0",
+              "summary": "Write blue=7 reaches Client",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t1",
+              "time": 1,
+              "title": "Durable log",
+              "moduleId": "log",
+              "edgeId": "e1",
+              "summary": "Write blue=7 reaches Durable log",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t2",
+              "time": 2,
+              "title": "Replica quorum",
+              "moduleId": "replica",
+              "edgeId": "e2",
+              "summary": "Write blue=7 reaches Replica quorum",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t3",
+              "time": 3,
+              "title": "Commit gate",
+              "moduleId": "commit",
+              "edgeId": "e3",
+              "summary": "Write blue=7 reaches Commit gate",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t4",
+              "time": 4,
+              "title": "Cache comparison",
+              "moduleId": "cache",
+              "edgeId": "e4",
+              "summary": "Write blue=7 reaches Cache comparison",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            }
+          ]
+        },
+        {
+          "id": "slow",
+          "label": "Slow replica",
+          "events": [
+            {
+              "id": "t0",
+              "time": 0,
+              "title": "Client",
+              "moduleId": "client",
+              "edgeId": "e0",
+              "summary": "Write blue=7 reaches Client with a delayed replica",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t1",
+              "time": 1,
+              "title": "Durable log",
+              "moduleId": "log",
+              "edgeId": "e1",
+              "summary": "Write blue=7 reaches Durable log with a delayed replica",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t2",
+              "time": 2,
+              "title": "Replica quorum",
+              "moduleId": "replica",
+              "edgeId": "e2",
+              "summary": "Write blue=7 reaches Replica quorum with a delayed replica",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t3",
+              "time": 3,
+              "title": "Commit gate",
+              "moduleId": "commit",
+              "edgeId": "e3",
+              "summary": "Write blue=7 reaches Commit gate with a delayed replica",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            },
+            {
+              "id": "t4",
+              "time": 4,
+              "title": "Cache comparison",
+              "moduleId": "cache",
+              "edgeId": "e4",
+              "summary": "Write blue=7 reaches Cache comparison with a delayed replica",
+              "provenance": "illustrative_scenario",
+              "payload": {
+                "value": 7
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';import {build} from 'vite';import {viteSingleFile} from 'vite-plugin-singlefile';import Ajv from 'ajv/dist/2020.js';
+const args=Object.fromEntries(process.argv.slice(2).reduce((a,v,i,all)=>i%2?a:[...a,[v,all[i+1]]],[]));
+if(!args['--project']||!args['--out'])throw Error('Usage: --project <dir> --out <file.html>');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),project=path.resolve(args['--project']),out=path.resolve(args['--out']);
+const spec=JSON.parse(await fs.readFile(path.join(project,'spec.json'),'utf8'));const schema=JSON.parse(await fs.readFile(path.join(root,'schemas/explorer-spec.schema.json'),'utf8'));const validate=new Ajv({allErrors:true,strict:false}).compile(schema);if(!validate(spec))throw Error(JSON.stringify(validate.errors,null,2));
+const unique=(items,label)=>{const ids=items.map(x=>x.id);if(new Set(ids).size!==ids.length)throw Error('Duplicate '+label)};
+for(const key of ['modules','edges','chapters','cases'])unique(spec[key],key);
+const moduleIds=new Set(spec.modules.map(x=>x.id)),edgeIds=new Set(spec.edges.map(x=>x.id));const ensure=(v,msg)=>{if(!v)throw Error(msg)};
+for(const m of spec.modules){const controls=m.whatIf||[];ensure(new Set(controls.map(c=>c.key)).size===controls.length,'Duplicate control');for(const c of controls)if(c.type==='select')ensure(c.options.some(o=>o.value===c.defaultValue),'Invalid select default')}
+for(const e of spec.edges)ensure(moduleIds.has(e.from)&&moduleIds.has(e.to),'Dangling edge '+e.id);
+for(const c of spec.cases){unique(c.variants,'variants');ensure(c.variants.some(v=>v.id===c.defaultVariantId),'Invalid default variant');for(const v of c.variants){unique(v.events,'events');let time=-1;for(const e of v.events){ensure(moduleIds.has(e.moduleId)&&(!e.edgeId||edgeIds.has(e.edgeId)),'Dangling event');ensure(e.time>=time,'Events must be monotonic');time=e.time}}}
+for(const ch of spec.chapters){const c=spec.cases.find(c=>c.id===ch.caseId);ensure(c,'Dangling chapter case');const v=c.variants.find(v=>v.id===(ch.variantId||c.defaultVariantId));ensure(v,'Dangling chapter variant');ensure(ch.focus.every(id=>moduleIds.has(id)),'Dangling focus');ensure((ch.stepIndex||0)<v.events.length,'Chapter step out of bounds');ensure(ch.view!=='micro'||ch.focus.length>0,'Micro chapter requires focus')}
+let custom=null;for(const ext of ['ts','js']){const p=path.join(project,'sandboxes/index.'+ext);try{await fs.access(p);custom=p;break}catch{}}
+const virtual={name:'explorer-input',resolveId(id){if(['project-spec','project-sandboxes'].includes(id))return custom&&id==='project-sandboxes'?custom:'\0'+id},load(id){if(id==='\0project-spec')return 'export default '+JSON.stringify(spec);if(id==='\0project-sandboxes')return 'export const sandboxes = {}'}};
+const result=await build({configFile:false,root:path.join(root,'shell'),plugins:[virtual,viteSingleFile()],esbuild:{jsxFactory:'h',jsxFragment:'Fragment'},build:{write:false,modulePreload:false}});
+const html=result.output.find(o=>o.fileName==='index.html');ensure(html,'No HTML output');await fs.mkdir(path.dirname(out),{recursive:true});await fs.writeFile(out,html.source);console.log(out);

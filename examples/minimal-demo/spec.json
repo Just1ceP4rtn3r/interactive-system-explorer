@@ -6,7 +6,16 @@
     "thesis": {
       "text": "Durability emerges from ordering a log append, replication and acknowledgement.",
       "provenance": "illustrative_scenario"
-    }
+    },
+    "contrast": [
+      {
+        "baseline": "Acknowledge before replication",
+        "limitation": {
+          "text": "In this toy model, a lost leader can lose an acknowledged write. The durable path waits for the replication condition.",
+          "provenance": "illustrative_scenario"
+        }
+      }
+    ]
   },
   "modules": [
     {

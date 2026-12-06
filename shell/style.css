@@ -1,2 +1,34 @@
 :root{font:14px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111827;background:#f7f8fb}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,select{border:1px solid #dce2ed;border-radius:7px;background:white;color:#526075;padding:8px 10px;cursor:pointer}button:hover,button[aria-pressed=true],button[aria-current]{color:#2557d6;background:#edf2ff;border-color:#2557d6}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2557d6;outline-offset:2px}h1{font-size:21px;margin:0 0 5px}h2{font-size:22px}h3{font-size:13px;margin:0}small,cite{display:block;color:#526075;font-size:11px}p{line-height:1.6}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px;background:white}nav{display:flex;gap:5px}.app{height:100vh;display:grid;grid-template-rows:86px 36px minmax(0,1fr) 90px}.crumb{padding:0 24px}.crumb button{border:0;background:transparent;padding:5px}.body{display:grid;grid-template-columns:200px minmax(0,1fr) 290px;min-height:0}.rail{padding:22px 18px;overflow:auto}.rail>button{display:block;text-align:left;width:100%;margin:15px 0;border:0;background:transparent}.rail section{border-top:1px solid #dce2ed;margin-top:24px;padding-top:12px}main{min-width:0;padding:20px 24px;overflow:hidden;display:flex;flex-direction:column}.stage-tools{display:flex;justify-content:space-between;align-items:center;color:#526075;font-size:11px}.thesis{min-height:95px;padding:8px 20px;max-width:720px}.thesis p{font-size:20px}.badge{font-size:9px;margin-top:6px;letter-spacing:.02em;color:#047857}.perspective{perspective:1000px;flex:1;min-height:250px;padding:20px}.graph{height:100%;position:relative;transform-style:preserve-3d;transition:transform .8s}.graph.exploded{transform:rotateX(24deg) rotateZ(-7deg) scale(.85)}.graph svg{position:absolute;width:100%;height:100%;overflow:visible}.edge{stroke:#a8b4c8;stroke-width:.45;fill:none}.edge.normative{stroke-dasharray:1 1}.edge.decision{stroke-dasharray:3 2}.edge.feedback{stroke:#b45309}.edge.active{stroke:#2557d6;stroke-width:.9}.node{position:absolute;width:132px;padding:16px 12px;text-align:left;box-shadow:0 8px 24px #1e3a5f12;transition:transform .8s,opacity .4s}.node strong{font-size:13px}.node small{font-size:10px;margin-top:7px}.node.supporting{border-color:#cbd5e1}.node.dim{opacity:.35}.inspector{background:white;padding:22px;overflow:auto;border-left:1px solid #e8ecf3}.inspector section{margin:20px 0}.inspector p{font-size:12px;margin:6px 0}.inspector label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0;font-size:12px}.inspector select{max-width:125px}.micro-layout{display:grid;grid-template-columns:minmax(0,1fr) 25%;gap:18px;flex:1;min-height:0;padding-top:24px}.sandbox{overflow:auto;padding:16px;background:white;border-radius:16px}.sandbox svg{width:100%;height:auto}.micro-layout aside{padding-top:20px}.mini{height:210px;transform:none!important}.mini .node{width:65px;padding:5px;box-shadow:none}.mini .node strong{font-size:8px}.micro-layout aside>button{font-size:10px;margin-top:8px}footer{display:flex;gap:8px;align-items:center;padding:16px 24px;background:white;border-top:1px solid #e8ecf3}footer select{max-width:160px}.progress{flex:1;min-width:100px}.progress input{width:100%;accent-color:#2557d6}.progress small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:1000px){.body{grid-template-columns:150px minmax(0,1fr) 230px}header{padding:10px}h1{font-size:16px}nav button{padding:6px}.node{width:95px}main{padding:12px}.inspector{padding:14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}animateMotion{display:none}}
 .mini .node{width:46px;padding:4px}.mini .node strong{font-size:7px}.mini .node.dim{opacity:.65}
+/* Spatial shelves reserve disjoint projected slots; depth is kept shallow enough
+   that perspective cannot consume the inter-slot gutters at desktop sizes. */
+.graph.exploded{transform:rotateX(8deg) scale(.95)}
+.graph>svg{z-index:0;transform:translateZ(-1px);pointer-events:none}
+.node{z-index:2;background:#fff;isolation:isolate}
+.node.dim{opacity:1;background:#fff;color:#8390a4;box-shadow:0 3px 10px #1e3a5f08}
+.node.dim small{color:#8390a4}
+.node.case-active{border-color:#2557d6;box-shadow:0 10px 24px #2557d625}
+.node .role-badge{font-size:9px;color:#2557d6;margin:0 0 6px}
+.exploded .node{width:160px;min-height:130px;padding:12px}
+.exploded .node>small:last-child{border-top:1px solid #dce2ed;padding-top:6px;color:#526075;font-size:9px}
+.assemble .node{color:#111827}
+.micro-layout{grid-template-columns:minmax(0,1fr) 19%;gap:12px}
+.sandbox{min-width:0;overflow-x:hidden;overflow-y:auto}
+.sandbox>*{max-width:100%;box-sizing:border-box}
+[data-testid=context-minimap]{min-width:0;overflow:hidden}
+.mini{height:240px}
+.mini .node{width:90%;max-width:130px;padding:7px 5px;transform:translate(-50%,-50%)!important}
+.mini .node strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+.micro-layout aside>button{display:block;max-width:100%;white-space:normal}
+.inspector{overflow-y:auto;overflow-x:hidden;min-height:0;padding:18px 20px 28px}
+.inspector section{margin:14px 0}
+.inspector h2{margin:10px 0 16px}
+.inspector label{margin:10px 0;flex-wrap:wrap}
+.inspector select{min-width:0;max-width:150px}
+.inspector section:last-child{padding-bottom:10px}
+.contrast{border-left:2px solid #dce2ed;padding-left:12px}
+.mini .node.dim{opacity:1}
+.inspector section{margin:10px 0}
+.inspector p{line-height:1.45}
+.inspector h2{margin:8px 0 12px}
+.exploded .node.protagonist:not(.dim){box-shadow:0 12px 24px #2557d625;border-color:#a7bff3}

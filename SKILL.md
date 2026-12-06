@@ -30,3 +30,6 @@ The builder validates schema and references and embeds the spec, registry, scrip
 Run:
     node scripts/verify_explorer.mjs --html <output.html> --out-dir <captures-dir> --report <report.json>
 Inspect numbered screenshots, not just metrics. Apply [acceptance rubric](references/cognitive-acceptance-rubric.md). Verify the causal claim, context retention, chapter state, case sync, visible counterfactual changes and reassembly. Fix errors and rerun affected verification. Deliver HTML, evidence and any factual limitations. Publishing or messaging requires the user's authorization.
+
+## Exhibition craft contract
+Use the studio canvas, protagonist spotlight, layered cutaway planes, semantic Bezier edges with labels and Case Thread pulses, distinct synthesis ribbon, guided narration, and clickable milestone timeline supplied by the shell. Preserve ExplorerSpec v1.0 and verifier hooks. These are acceptance requirements, not optional decoration; apply the detailed exhibition checks in [acceptance rubric](references/cognitive-acceptance-rubric.md). Flat wireframe cards, unlabeled straight dependency lines, raw snake_case provenance labels and What-if controls without a visible causal consequence are unacceptable.

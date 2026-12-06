@@ -6,3 +6,12 @@ Check all four inspector layers and source badges. A visible control change alon
 At 1440×900 and 1280×800 check typography, whitespace, control fit, overlaps, node/edge legibility and micro area. Verify keyboard shortcuts, reduced motion, trace direction, case variants, step/back/reset/seek and atomic chapter state. Inspect screenshots manually.
 
 Offline acceptance: one HTML, no HTTP(S) attempts, zero console.error/pageerror, ready marker true. Confirm custom plugin teardown and synchronized updates. Do not equate a successful build with a verified explanation.
+
+## Exhibition craft gates
+- Studio: subtle radial dot grid and focused protagonist halo. Core cards have white surfaces, a 3px cobalt top accent, elevated shadows and a core role badge; supporting cards use matte slate, a neutral badge and 0.48 opacity when a core module is focused or the system is exploded.
+- Exploded: individually projected depth planes, tiered shadows, layer axis pins and fanned sublayer laminae. Reserve disjoint projected card bounds at 1440×900 and 1280×800; neither decorative depth nor labels may obscure another card. Flat wireframe boxes fail this gate.
+- Mechanisms: cubic Bezier dependencies with arrowheads; solid data, dotted teal normative, dashed indigo decision and amber feedback edges. Show readable midpoint labels on hover or active trace, a traveling signal on the current event edge and a current-step badge on its module. Unlabeled straight lines fail.
+- Assembly: orthogonal aligned modules and a closed-loop synthesis ribbon connecting the Case Thread hops to the thesis, without inventing a stronger guarantee than the supplied claim.
+- Guidance and evidence: previous/next chapter controls and act count share the bus. Retain data-provenance for tools, but display “✓ 已核验事实” / “◇ 教学示意” in Chinese or “✓ Verified Fact” / “◇ Illustrative” in English. Never expose raw provenance identifiers in the reader interface.
+- Timeline: clickable numbered milestones with event tooltips, progress beam and an active glowing node, synchronized with the accessible transport-scrubber and playback state.
+- Counterfactuals must visibly change the mechanism representation, not merely a control value. Inspect macro and exploded screenshots manually; require zero collisions, horizontal overflow, runtime errors and external requests, plus clean browser teardown. Honor reduced-motion preferences.

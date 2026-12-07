@@ -15,7 +15,14 @@
           "provenance": "illustrative_scenario"
         }
       }
-    ]
+    ],
+    "heroHook": {
+      "badge": "ONE WRITE \u00b7 TWO POSSIBLE FUTURES",
+      "title": "An acknowledgement is a promise. What makes it durable?",
+      "packetLabel": "SET blue = 7",
+      "normalOutcome": "Client sees success",
+      "hiddenEffect": "The ordering decides what survives a crash"
+    }
   },
   "modules": [
     {

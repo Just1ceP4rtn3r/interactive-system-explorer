@@ -92,6 +92,7 @@ export interface ExplorerSpec {
   meta: {
     title: string;
     subtitle: string;
+    heroHook?: { badge?: string; title: string; packetLabel: string; normalOutcome: string; hiddenEffect: string };
     language?: "zh-CN" | "en";
     thesis: Claim;          
     contrast?: Array<{

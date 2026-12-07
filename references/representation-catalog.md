@@ -1,30 +1,35 @@
 # Representation catalog
-Choose the minimum renderer that explains the mechanism. All runtime resources must be bundled.
 
-| Primitive | Source / license | Appropriate use and tradeoff |
+These are options and tradeoffs, not mandatory recipes. Select a representation for the question it answers, then choose the smallest practical implementation. Native HTML, SVG, CSS and Canvas may be sufficient.
+
+## Visual metaphors
+
+| Option | Explanatory strength | Tradeoff |
 |---|---|---|
-| Preact | https://github.com/preactjs/preact MIT | Small UI shell |
-| React | https://github.com/facebook/react MIT | React Flow integration; larger shell |
-| Vite / singlefile | https://github.com/vitejs/vite / https://github.com/richardtallent/vite-plugin-singlefile MIT | Build-time inline packaging; audit public assets |
-| D3 | https://github.com/d3/d3 ISC | Scales, shape, traces; selective imports |
-| Cytoscape | https://github.com/cytoscape/cytoscape.js MIT | Large 2D graphs; separate depth renderer needed |
-| ELK | https://github.com/kieler/elkjs EPL-2.0 | Build-time layered positions; avoid runtime worker fetch |
-| React Flow | https://github.com/xyflow/xyflow MIT | Editable graph UI, not automatic exhibition design |
-| Three.js | https://github.com/mrdoob/three.js MIT | Volumetric cutaways; embed textures |
-| LikeC4 | https://github.com/likec4/likec4 MIT | Architecture authoring reference |
-| Mermaid | https://github.com/mermaid-js/mermaid MIT | Pre-rendered sequence SVG |
-| XState | https://github.com/statelyai/xstate MIT | Executable machine semantics |
-| Scrollama | https://github.com/russellsamora/scrollama MIT | Scroll narrative triggers |
-| GSAP | https://github.com/greensock/GSAP custom license | Strong timelines; not strict OSS baseline |
+| 3D/WebGL cutaways | Volumetric structure and camera-led spatial exploration | Camera, occlusion, accessibility and asset complexity |
+| CSS 3D isometric strata | Separated responsibilities with readable HTML annotations | Projected bounds and perspective require careful layout |
+| SVG automata, circuits or swimlanes | State transitions, predicate evaluation and actor ordering | Large diagrams need selective detail and legible routing |
+| Annotated code with live memory cells | Connect concrete syntax to changing runtime structure | Annotation density can obscure the mechanism |
+| Source-to-artifact X-Ray | Inspect exact fields or graph elements and their origin | Needs meaningful selection and correspondence highlighting |
+| Canvas/D3 simulation or oscilloscope | Continuous behavior, matched traces and numerical consequences | Provide readable values and accessible interaction alternatives |
+| Scrollytelling | Guided progression with persistent context | Avoid scroll traps; allow direct navigation and reduced motion |
 
-Use SVG lifelines for sequence causality, SVG state nodes for transitions, CSS perspective/translateZ for separated planes, Canvas/D3 for numerical traces, and paired ablation views for matched counterfactuals. Native Web Animations and a single bus clock avoid extra motion dependencies. Runtime inline module scripts with no imports work under file:// in Chromium; external module URLs may fail CORS. Verify the actual delivered artifact.
+Use visual depth, motion, typography and contrast to establish hierarchy. Light gallery/dark instrument treatments and cohesive editorial palettes are equally viable when they make the causal explanation clear. No fixed hex values or utility classes are required.
 
-## Concept-to-artifact walkthrough
-For abstract protagonists, use one case throughout: annotated anatomy → transformation pipeline and naive contrast → interactive source-token/field dissector → downstream input map. Combine two related questions for a three-step walkthrough when useful. Supporting modules need only context. Compose .ie-anatomy-grid, .ie-transform-flow, .ie-artifact-card, .ie-compare-split and .ie-handoff-bar; keep the first diagram above the fold. microWalkthrough declares the labels/questions, state.microStep[moduleId] selects the plugin diagram, and handoffTo links the next responsibility. A step-title change alone is not a mechanism change.
+## Library options
 
-## v2 Exhibition Standard
-Ban repeated two-column box-and-line templates across Micro lenses. Each lens must reveal its mechanism through a distinct metaphor: annotated dark code with live memory cells, an SVG state automaton with JSON X-Ray, a live-evaluating logic circuit, or dual-track execution oscilloscope with a numeric gauge. A color or title change does not create a new metaphor.
+The following projects are starting points for research. Consult the selected release's documentation and license when adopting it; inclusion here does not require installation or imply suitability for every task.
 
-Zero Duplicate Chrome Law: the shell owns transport Prev/Next, Inspector What-if controls and Reset. Custom sandboxes must not duplicate them. Keep full citations and scenario descriptions in the top Provenance Drawer; use compact badges with source tooltips elsewhere, never multi-line provenance disclaimers in the main stage.
+| Project | Possible role | Cost or consideration |
+|---|---|---|
+| [Preact](https://github.com/preactjs/preact) / [React](https://github.com/facebook/react) | Component state and UI composition | Framework weight versus native DOM simplicity |
+| [D3](https://github.com/d3/d3) | Scales, shapes and data-driven diagrams | Select modules rather than importing everything |
+| [Three.js](https://github.com/mrdoob/three.js) | WebGL scenes and volumetric cutaways | Bundle textures and budget rendering cost |
+| [Cytoscape](https://github.com/cytoscape/cytoscape.js) / [React Flow](https://github.com/xyflow/xyflow) | Interactive graphs | Graph defaults still need explanatory design |
+| [ELK](https://github.com/kieler/elkjs) | Layered graph layout | Precomputed layout can simplify offline delivery |
+| [Mermaid](https://github.com/mermaid-js/mermaid) / [LikeC4](https://github.com/likec4/likec4) | Sequence or architecture authoring | Generated diagrams may need bespoke interaction |
+| [XState](https://github.com/statelyai/xstate) | Explicit state-machine behavior | Useful when model complexity warrants it |
+| [Scrollama](https://github.com/russellsamora/scrollama) | Scroll-driven narrative triggers | Retain direct navigation |
+| [Vite](https://github.com/vitejs/vite) / [singlefile](https://github.com/richardtallent/vite-plugin-singlefile) | Optional bundling into one HTML | Inspect the resulting artifact for external dependencies |
 
-Pair Precision Gallery outer chrome (#f6f7fb / #ffffff) with Obsidian instruments (#0c1220), using .ie-instrument, .ie-code-pane, .ie-logic-stage, .ie-gauge and .ie-xray-split. Use .ie-pill-verified and .ie-pill-demo for quiet evidence labels. Exploded views use isometric translucent strata, layered shadows, glowing causal alignment beams and fanned laminae; verify disjoint projected card bounds at both desktop sizes. A single-row context anchor replaces the vertical minimap, reserving at least 90% of center width for the Micro sandbox. Inspect metaphors and hierarchy visually, in addition to checking runtime metrics.
+Native Web Animations or CSS transitions can handle motion without an animation library. Whatever the stack, test the delivered file under file://; a development server can conceal missing assets or module-loading restrictions.

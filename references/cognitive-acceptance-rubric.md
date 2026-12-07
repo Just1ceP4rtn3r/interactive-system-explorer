@@ -1,27 +1,39 @@
-# Acceptance rubric
-A reader can state the core thesis after the macro view, explain the responsibility of each depth plane, follow one input to its outcome, identify the causal effect of each counterfactual, and return from every micro view without losing context.
+# Phase 6 acceptance rubric
 
-Check all four inspector layers and source badges. A visible control change alone is insufficient: the sandbox representation must change meaningfully. Synthetic results must remain labeled illustrative.
+Judge the delivered experience by reader understanding and observed behavior. This rubric applies equally to bespoke implementations and starter-kit projects.
 
-At 1440×900 and 1280×800 check typography, whitespace, control fit, overlaps, node/edge legibility and micro area. Verify keyboard shortcuts, reduced motion, trace direction, case variants, step/back/reset/seek and atomic chapter state. Inspect screenshots manually.
+## Five cognitive questions
 
-Offline acceptance: one HTML, no HTTP(S) attempts, zero console.error/pageerror, ready marker true. Confirm custom plugin teardown and synchronized updates. Do not equate a successful build with a verified explanation.
+1. **Global meaning:** Can the reader state the central thesis, distinguish protagonist contributions from supporting context, and follow one concrete input toward an outcome?
+2. **Concept anatomy:** Can the reader point to the concrete parts of an abstract mechanism on that case, rather than merely repeat its name or count?
+3. **Transformation rationale:** Can the reader see how the input is extracted or transformed and why this strategy is used instead of a naive alternative?
+4. **Artifact structure:** Can the reader inspect the actual resulting fields or graph structure and connect them to their source?
+5. **Downstream consequence:** Can the reader trace output into the next responsibility, see the consequence of a changed assumption, and explain the reassembled result?
 
-## Exhibition craft gates
-- Studio: subtle radial dot grid and focused protagonist halo. Core cards have white surfaces, a 3px cobalt top accent, elevated shadows and a core role badge; supporting cards use matte slate, a neutral badge and 0.48 opacity when a core module is focused or the system is exploded.
-- Exploded: individually projected depth planes, tiered shadows, layer axis pins and fanned sublayer laminae. Reserve disjoint projected card bounds at 1440×900 and 1280×800; neither decorative depth nor labels may obscure another card. Flat wireframe boxes fail this gate.
-- Mechanisms: cubic Bezier dependencies with arrowheads; solid data, dotted teal normative, dashed indigo decision and amber feedback edges. Show readable midpoint labels on hover or active trace, a traveling signal on the current event edge and a current-step badge on its module. Unlabeled straight lines fail.
-- Assembly: orthogonal aligned modules and a closed-loop synthesis ribbon connecting the Case Thread hops to the thesis, without inventing a stronger guarantee than the supplied claim.
-- Guidance and evidence: previous/next chapter controls and act count share the bus. Retain data-provenance for tools, but display “✓ 已核验事实” / “◇ 教学示意” in Chinese or “✓ Verified Fact” / “◇ Illustrative” in English. Never expose raw provenance identifiers in the reader interface.
-- Timeline: clickable numbered milestones with event tooltips, progress beam and an active glowing node, synchronized with the accessible transport-scrubber and playback state.
-- Counterfactuals must visibly change the mechanism representation, not merely a control value. Inspect macro and exploded screenshots manually; require zero collisions, horizontal overflow, runtime errors and external requests, plus clean browser teardown. Honor reduced-motion preferences.
+Apply detailed questions where the mechanism warrants them. Supporting modules can remain contextual; neither a universal step count nor an identical dissector for every module is expected.
 
-## Phase 6 Anti-Pattern Rejection Gate
-Reject protagonist Micro views that represent abstract concepts only as opaque counts or text boxes. One concrete case must traverse 3–4 visual steps covering annotated concept anatomy, extraction/transformation rationale against a naive alternative, interactive exact parsed fields or graph structure, and explicit output-to-input downstream handoff. A header/question change without plugin diagram mutation fails. Controls must reveal correspondences and causal changes, not only totals. Supporting modules stay lightweight; absence of a walkthrough on them is intentional. Verify each declared step changes sandbox-content, retains context and has zero horizontal child overflow; verify handoff focus and shared state. Inspect the first Micro screenshot for a spacious step bar and an above-the-fold diagram.
+## Metaphor variety and anti-boilerplate gate
 
-## v2 Exhibition Standard
-Ban repeated two-column box-and-line templates across Micro lenses. Each lens must reveal its mechanism through a distinct metaphor: annotated dark code with live memory cells, an SVG state automaton with JSON X-Ray, a live-evaluating logic circuit, or dual-track execution oscilloscope with a numeric gauge. A color or title change does not create a new metaphor.
+Reject abstract protagonist views consisting only of opaque totals or text boxes. Reject repeated two-column box-and-line compositions with superficial label or color changes. A meaningful lens reveals a different causal relationship through its representation. Clicking or changing an assumption should visibly affect the relevant structure, state or outcome; changed headings alone are insufficient.
 
-Zero Duplicate Chrome Law: the shell owns transport Prev/Next, Inspector What-if controls and Reset. Custom sandboxes must not duplicate them. Keep full citations and scenario descriptions in the top Provenance Drawer; use compact badges with source tooltips elsewhere, never multi-line provenance disclaimers in the main stage.
+## Spatial depth and kinetic reassembly
 
-Pair Precision Gallery outer chrome (#f6f7fb / #ffffff) with Obsidian instruments (#0c1220), using .ie-instrument, .ie-code-pane, .ie-logic-stage, .ie-gauge and .ie-xray-split. Use .ie-pill-verified and .ie-pill-demo for quiet evidence labels. Exploded views use isometric translucent strata, layered shadows, glowing causal alignment beams and fanned laminae; verify disjoint projected card bounds at both desktop sizes. A single-row context anchor replaces the vertical minimap, reserving at least 90% of center width for the Micro sandbox. Inspect metaphors and hierarchy visually, in addition to checking runtime metrics.
+Spatial decomposition should reveal responsibility and dependency while preserving module identity. Projected planes, labels and connections remain legible without unintended overlaps or clipping. Reassembly visibly reconnects local mechanisms to the end-to-end claim. Depth and motion should explain relationships, with a coherent reduced-motion alternative.
+
+## Zero duplicate chrome and usable context
+
+Transport, counterfactual controls and reset each have one clear home. Global context remains accessible without crowding the mechanism stage. Check navigation, chapter transitions, playback, seek/back/reset, handoffs and synchronization wherever those interactions are offered. Keyboard focus and controls remain usable; action labels and hierarchy are clear.
+
+## Factual provenance discipline
+
+Verified claims have discoverable sources; synthetic cases and illustrative outcomes remain visibly distinguishable. Use human-readable evidence labels. Full citations and verbose source paths belong in a discreet drawer, popover or equivalent secondary surface, not repeated disclaimers across the visual stage. Do not imply that an illustration is measured evidence or that a demonstration establishes a stronger guarantee than its sources support.
+
+## Offline portability and runtime behavior
+
+Open the delivered single HTML directly under file:// with network unavailable. Require zero runtime errors, zero attempted external resource requests and no external network dependencies for core behavior. Bundle needed assets and exercise the actual artifact, not only a development preview. Confirm deterministic interaction state, reduced-motion behavior and resource cleanup; close verification browsers after use.
+
+## Mandatory page-by-page screenshot visual audit
+
+Capture and inspect every page and sub-view, including each mechanism lens, spatial decomposition, reassembly, evidence surface and meaningful counterfactual state. Cover the intended display sizes and at least a narrower viewport; desktop examples include 1440×900 and 1280×800. Check typography, hierarchy, whitespace, contrast, control fit, diagram labels, context retention, clipping, unintended overlaps and horizontal overflow.
+
+Review screenshots visually even when automated metrics pass. Use any suitable browser automation or capture workflow; keep evidence of coverage, runtime/network checks and findings. Repair defects and recheck affected states before delivery. A successful build or smoke check alone does not establish visual or cognitive quality.

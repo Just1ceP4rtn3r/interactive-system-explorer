@@ -1,14 +1,14 @@
-# Blueprint proposal
-- Core thesis and audience prerequisite
-- Source inventory and provenance boundaries
-- Three to seven modules, roles and typed dependencies
-- Macro / exploded / micro / case / reassembly chapter sequence
-- Per-protagonist mechanism, metaphor and sandbox script
-- Case variants, ordered events and shared playback
-- Counterfactual control → predicted visual consequence
-- Context retention, responsive layout and reduced motion
-- Open design choices requiring alignment
-- Acceptance evidence and output destination
+# Phase 4 blueprint alignment checklist
 
-## Selective depth plan
-For each protagonist with an abstraction, name one case and sketch 3–4 views answering: what is the concept, how/why is it extracted (versus a naive strategy), what exact parsed fields/graph emerge, and which downstream input consumes each output. Specify selectable source-to-artifact correspondences, microWalkthrough labels/questions and handoffTo target. Mark supporting modules as lightweight context; do not attach a heavy dissector indiscriminately. Record the expected visual mutation for each step and counterfactual.
+Use this checklist to make consequential choices reviewable. Keep the proposal proportional to the task; a locked brief or earlier approval already resolves the corresponding choices.
+
+- **Audience and thesis:** What should the reader understand, and what prior knowledge can be assumed?
+- **Evidence:** Which claims are sourced facts, and which cases or outcomes are illustrative?
+- **Global narrative:** How do overview, spatial decomposition, mechanism exploration, Case Thread and reassembly connect?
+- **Selective depth:** Which protagonists need concrete anatomy, transformation rationale, artifact inspection and downstream handoff? Which supporting modules can remain concise?
+- **Representation:** What metaphor best reveals each mechanism? How will the views differ without fragmenting the design language?
+- **Case and counterfactual:** Which concrete input is followed, what assumption can change, and what visible consequence should result?
+- **Interaction and context:** How will readers navigate, retain orientation, inspect evidence and use keyboard or reduced-motion alternatives?
+- **Implementation choice:** Is bespoke HTML or the optional starter kit a better fit for the project's constraints? Which assets need bundling?
+- **Acceptance and delivery:** Which pages, sub-views and states need screenshot review, at what viewport sizes, and where should the artifact and evidence be delivered?
+- **Open decisions:** Identify only unresolved material choices needing user input; proceed autonomously on routine implementation details.

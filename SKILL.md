@@ -5,41 +5,53 @@ description: Build offline single-file interactive system explainers with guided
 
 # Interactive System Explorer
 
-Create a coherent explanation, not a dashboard. Keep project data outside this skill repository. The included example is synthetic.
+Create an offline, single-file explanation whose interactions reveal how a system works. Keep project-specific data outside this skill repository; the included example is synthetic.
 
-## Phase 1 — Input ingestion and essence extraction
-Extract one core thesis, 3–7 modules, protagonist versus supporting roles, typed dependencies and a concrete end-to-end Case Thread. Write a module script with concept, mechanism, example and insight. Mark each claim and event verified_fact with a source, or illustrative_scenario. Never imply a synthetic trace is measured evidence. Read [six principles](references/six-principles.md).
+## Fixed cognitive skeleton vs. free execution
 
-## Phase 2 — GEM blueprinting
-Plan Macro → Exploded → Micro → Case → Kinetic Reassembly. Explain why the protagonist matters globally before opening its mechanism. Select meaningful depth layers, a case variant and chapter focus sets. Preserve a minimap and breadcrumb in micro mode. Use [blueprint template](references/blueprint-proposal-template.md).
+| Fixed cognitive skeleton | Free technical / visual execution |
+|---|---|
+| A clear thesis, protagonist/supporting roles and a concrete Case Thread | Module count, chapter count and interaction pacing |
+| Macro context → spatial decomposition → selective mechanism depth → case playback → reassembly | Page structure, navigation, renderer, framework and state architecture |
+| Concrete concept anatomy, transformation rationale, inspectable artifacts and downstream handoff | Step count, visual metaphor and diagram composition |
+| Visible counterfactual consequences and honest provenance | Palette, typography, light/dark theme, evidence drawer or popover |
+| Offline portability and visual/cognitive acceptance evidence | Bespoke HTML or starter kit; browser automation and build tooling |
+
+## Phase 1 — Essence
+Extract the central claim, causal responsibilities and one concrete end-to-end case. Identify factual sources and illustrative assumptions. Apply the [six principles](references/six-principles.md).
+
+## Phase 2 — GEM blueprint
+Plan the global view, meaningful spatial decomposition, selective Micro exploration and return to the assembled system. Allocate detail where it resolves a reader's uncertainty; preserve global context while zoomed in.
 
 ## Phase 3 — Autonomous representation research
-For each protagonist, search official project documentation and GitHub for suitable visual metaphors and primitives. Decide whether sequence, state machine, cutaway, numerical trace or ablation best exposes the causal mechanism. Design at least one meaningful counterfactual and predict its visible consequence. Consult [representation catalog](references/representation-catalog.md); use custom plugins when built-ins flatten the explanation. Bundle all dependencies and assets, never runtime CDN resources.
+Investigate the mechanism and choose representations that expose its causal structure. Consult authoritative source material when needed and compare suitable visual primitives using the [representation catalog](references/representation-catalog.md). Predict the visible effect of a meaningful counterfactual before implementing it.
 
-## Phase 4 — Blueprint and design alignment
-Present the thesis, narrative sequence, spatial composition, sandbox metaphor, counterfactual and provenance plan for alignment when material choices remain open. Existing explicit approval or a locked contract is sufficient; do not repeat approval requests. Proceed with routine implementation choices within authorized scope.
+## Phase 4 — Alignment
+Use the [blueprint checklist](references/blueprint-proposal-template.md) to align material narrative and design choices that remain open. Existing approval or a locked brief is sufficient; continue routine choices without repeating approval requests.
 
-## Phase 5 — Modular build and integration
-Create a separate project containing spec.json and optional sandboxes/index.ts (or .js). Match [schema](schemas/explorer-spec.schema.json) and [interfaces](shell/types.ts). Export sandboxes: Record<string, SandboxFactory>; custom names override built-ins. mount(container,ctx) initializes, update(state) deterministically renders, destroy() releases resources. All plugins consume the bus; never create an independent playback clock.
+## Phase 5 — Flexible build
+Choose freely between bespoke standalone HTML using SVG, Canvas, D3, Three.js or other suitable techniques, and the Optional Reference Starter Kit below. No particular framework, schema, CSS class or color is required. A light gallery with dark instruments is one aesthetic direction; a cohesive editorial light or dark palette can meet the same standard. Keep interactions synchronized and bundle the assets needed for offline use.
 
-Install dependencies with npm install. Run:
-    node scripts/build_explorer.mjs --project <project-dir> --out <output.html>
-The builder validates schema and references and embeds the spec, registry, scripts and styles. Use static imports and embedded assets. Do not rely on fetch, remote fonts, workers, lazy imports, service workers or browser storage for core behavior.
+## Phase 6 — Visual and cognitive verification
+Apply the [outcome-based acceptance rubric](references/cognitive-acceptance-rubric.md). Capture and visually inspect every page/sub-view, including meaningful interaction states. Use the optional verifier or any suitable headless browser/Playwright workflow that demonstrates zero runtime errors, no external network dependencies and clean layout. Fix defects and recheck affected states. Deliver the HTML and verification evidence; publishing or messaging requires user authorization.
 
-## Phase 6 — Cognitive and visual verification
-Run:
-    node scripts/verify_explorer.mjs --html <output.html> --out-dir <captures-dir> --report <report.json>
-Inspect numbered screenshots, not just metrics. Apply [acceptance rubric](references/cognitive-acceptance-rubric.md). Verify the causal claim, context retention, chapter state, case sync, visible counterfactual changes and reassembly. Fix errors and rerun affected verification. Deliver HTML, evidence and any factual limitations. Publishing or messaging requires the user's authorization.
+## Optional Reference Starter Kit
 
-## Exhibition craft contract
-Use the studio canvas, protagonist spotlight, layered cutaway planes, semantic Bezier edges with labels and Case Thread pulses, distinct synthesis ribbon, guided narration, and clickable milestone timeline supplied by the shell. Preserve ExplorerSpec v1.0 and verifier hooks. These are acceptance requirements, not optional decoration; apply the detailed exhibition checks in [acceptance rubric](references/cognitive-acceptance-rubric.md). Flat wireframe cards, unlabeled straight dependency lines, raw snake_case provenance labels and What-if controls without a visible causal consequence are unacceptable.
+The kit is an available implementation path, not the definition of an Explorer. Bespoke implementations need not adopt its files, schema or test hooks.
 
-## Selective case-driven Micro depth
-Supporting modules remain lightweight context views. Every protagonist carrying an abstract mechanism or intermediate representation must use one concrete Case Example across 3–4 visual steps: concept anatomy, extraction/transformation rationale with a naive contrast, exact parsed artifact dissection, and output-to-input downstream handoff. In three steps, combine anatomy and dissection without omitting any question. Declare optional microWalkthrough and handoffTo fields; plugins render the selected state.microStep[moduleId] through update(state), using the shared bus rather than an independent clock. The shell owns the step bar and handoff controls; plugin mount receives only sandbox-content. Apply the Phase 6 anti-pattern rejection gate before delivery.
+| Resource | Optional use |
+|---|---|
+| [shell/](shell/) | Reusable navigation, shared state, provenance and sandbox hosting |
+| [schema](schemas/explorer-spec.schema.json) and [types](shell/types.ts) | ExplorerSpec v1.0 contract for projects choosing the kit |
+| [builder](scripts/build_explorer.mjs) | Validate and bundle a kit project into one HTML |
+| [verifier](scripts/verify_explorer.mjs) | Browser checks for the kit's DOM hooks; supplement for custom interactions |
+| [minimal demo](examples/minimal-demo/) | Synthetic working example to inspect or adapt |
 
-## v2 Exhibition Standard
-Ban repeated two-column box-and-line templates across Micro lenses. Each lens must reveal its mechanism through a distinct metaphor: annotated dark code with live memory cells, an SVG state automaton with JSON X-Ray, a live-evaluating logic circuit, or dual-track execution oscilloscope with a numeric gauge. A color or title change does not create a new metaphor.
+For the kit path, a separate project uses spec.json and optional sandboxes/index.ts (or .js). Plugins implement mount, update and destroy, consuming the shared bus; optional microWalkthrough and handoffTo fields support selective depth. Preserve the kit contract and hooks when extending that path. Example commands, if useful:
 
-Zero Duplicate Chrome Law: the shell owns transport Prev/Next, Inspector What-if controls and Reset. Custom sandboxes must not duplicate them. Keep full citations and scenario descriptions in the top Provenance Drawer; use compact badges with source tooltips elsewhere, never multi-line provenance disclaimers in the main stage.
+```sh
+node scripts/build_explorer.mjs --project <project-dir> --out <output.html>
+node scripts/verify_explorer.mjs --html <output.html> --out-dir <captures-dir> --report <report.json>
+```
 
-Pair Precision Gallery outer chrome (#f6f7fb / #ffffff) with Obsidian instruments (#0c1220), using .ie-instrument, .ie-code-pane, .ie-logic-stage, .ie-gauge and .ie-xray-split. Use .ie-pill-verified and .ie-pill-demo for quiet evidence labels. Exploded views use isometric translucent strata, layered shadows, glowing causal alignment beams and fanned laminae; verify disjoint projected card bounds at both desktop sizes. A single-row context anchor replaces the vertical minimap, reserving at least 90% of center width for the Micro sandbox. Inspect metaphors and hierarchy visually, in addition to checking runtime metrics.
+These commands are conveniences, not required tools or substitutes for visual review.

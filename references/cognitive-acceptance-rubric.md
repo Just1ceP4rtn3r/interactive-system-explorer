@@ -16,6 +16,10 @@ Apply detailed questions where the mechanism warrants them. Supporting modules c
 
 Reject abstract protagonist views consisting only of opaque totals or text boxes. Reject repeated two-column box-and-line compositions with superficial label or color changes. A meaningful lens reveals a different causal relationship through its representation. Clicking or changing an assumption should visibly affect the relevant structure, state or outcome; changed headings alone are insufficient.
 
+## Plain, rational technical writing gate
+
+Read page cards, Micro annotations and summaries as an engineer explaining the system to a peer. Prose must make clear what problem occurs, why naive approaches miss it, how the design works, why it is structured this way, and what feeds downstream. Fail the copy quality gate if compressed jargon, stacked slogans or riddle-like shorthand force readers to guess the author's intent.
+
 ## Spatial depth and kinetic reassembly
 
 Spatial decomposition should reveal responsibility and dependency while preserving module identity. Projected planes, labels and connections remain legible without unintended overlaps or clipping. Reassembly visibly reconnects local mechanisms to the end-to-end claim. Depth and motion should explain relationships, with a coherent reduced-motion alternative.

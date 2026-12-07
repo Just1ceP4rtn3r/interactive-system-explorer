@@ -22,3 +22,7 @@ Give each action one clear home. Avoid duplicate navigation directories, transpo
 - **Single primary navigation spine:** Maintain one primary chapter/view spine (such as a left GEM rail) and ban multi-bar competing directory trees across top bars, stage headers and sidebars. When the primary spine remains visible, omit redundant stage-top module or breadcrumb bars so the mechanism canvas breathes.
 - **Case–Chapter synchronization:** Keep Case Thread playback synchronized with the chapter spine so Guided playback advances seamlessly through chapters while Explore mode lets readers scrub and inspect locally without confusing desynchronization.
 - **Contextual What-if disclosure:** Show only the counterfactual assumption(s) relevant to a focused Micro view, reserving multi-assumption toggles for the global or reassembly causal chain.
+
+## Plain, Rational Technical Writing
+
+Write like a clear, rational engineer explaining a mechanism to a colleague rather than condensing ideas into cryptic slogans. On complex mechanisms and Micro views, use plain causal prose that makes five things explicit: what problem occurs here, why a naive approach misses it, what this design actually does, why it is decomposed this way, and how its output feeds the next stage. Never stack compressed jargon, coined shorthand abstractions or riddle-like aphorisms to sound sophisticated.

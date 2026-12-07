@@ -18,10 +18,11 @@ Create an offline, single-file explanation whose interactions reveal how a syste
 | Visible counterfactual consequences and honest provenance | Palette, typography, light/dark theme, evidence drawer or popover |
 | Offline portability and visual/cognitive acceptance evidence | Bespoke HTML or starter kit; browser automation and build tooling |
 
-Three structural UX invariants govern every execution:
+Core invariants across every execution:
 - **Single Primary Navigation Spine:** Keep one primary chapter/view spine (e.g., a left GEM rail) rather than repeating competing directory trees across the top bar, stage header and sidebars simultaneously. When the primary spine remains visible, omit redundant stage-top module/breadcrumb bars so the mechanism canvas breathes.
 - **Case–Chapter Synchronization:** Keep Case Thread playback synchronized with the chapter spine—Guided playback advances seamlessly through chapters, while Explore mode lets readers scrub or inspect locally without confusing desynchronization.
 - **Contextual What-if Disclosure:** Show only the relevant counterfactual assumption(s) on each focused Micro view, reserving multi-assumption toggles for the global or reassembly causal chain.
+- **Plain, Rational Technical Writing:** Explain mechanisms like a clear peer engineer (problem, naive gap, concrete mechanism, split rationale, downstream handoff) without cryptic slogans or compressed jargon; see [six principles](references/six-principles.md) and the [acceptance rubric](references/cognitive-acceptance-rubric.md).
 
 ## Phase 1 — Essence
 Extract the central claim, causal responsibilities and one concrete end-to-end case. Identify factual sources and illustrative assumptions. Apply the [six principles](references/six-principles.md).

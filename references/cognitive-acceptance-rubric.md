@@ -22,7 +22,7 @@ Spatial decomposition should reveal responsibility and dependency while preservi
 
 ## Zero duplicate chrome and usable context
 
-Transport, counterfactual controls and reset each have one clear home. Global context remains accessible without crowding the mechanism stage. Check navigation, chapter transitions, playback, seek/back/reset, handoffs and synchronization wherever those interactions are offered. Keyboard focus and controls remain usable; action labels and hierarchy are clear.
+Audit for **no competing directory bars**: keep one primary chapter/view spine (e.g., a left GEM rail) without duplicated module trees across top bars, stage headers or sidebars, and omit redundant stage-top module/breadcrumb bars when the primary spine stays visible so the mechanism canvas breathes. Keep one Case Thread timeline synchronized with the chapter spine, with a clear synchronized chapter/case indicator across Guided chapter progression and local Explore scrubbing/inspection. Scope counterfactual switches contextually per Micro module (reserving multi-assumption toggles for global or reassembly causal chains). Transport, counterfactual controls and reset each have one clear home; keyboard focus, action labels and hierarchy remain clear and usable.
 
 ## Factual provenance discipline
 

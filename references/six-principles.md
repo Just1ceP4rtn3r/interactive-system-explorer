@@ -15,4 +15,10 @@ Keep supporting modules concise. Spend depth on protagonists carrying abstract m
 
 Do not repeat identical two-column box-and-line layouts across views with only labels or colors changed. Each lens should expose a distinct aspect through an appropriate visual metaphor, while preserving a coherent design language. Variety serves understanding rather than decoration.
 
-Give each action one clear home. Avoid duplicate transport or What-if controls between navigation and custom content. Keep verbose source paths in a discreet provenance drawer or popover, with compact contextual indicators that preserve evidence visibility.
+Give each action one clear home. Avoid duplicate navigation directories, transport controls or What-if switches between chrome and custom content. Keep verbose source paths in a discreet provenance drawer or popover, with compact contextual indicators that preserve evidence visibility.
+
+## Navigation Clarity & Progressive Disclosure
+
+- **Single primary navigation spine:** Maintain one primary chapter/view spine (such as a left GEM rail) and ban multi-bar competing directory trees across top bars, stage headers and sidebars. When the primary spine remains visible, omit redundant stage-top module or breadcrumb bars so the mechanism canvas breathes.
+- **Case–Chapter synchronization:** Keep Case Thread playback synchronized with the chapter spine so Guided playback advances seamlessly through chapters while Explore mode lets readers scrub and inspect locally without confusing desynchronization.
+- **Contextual What-if disclosure:** Show only the counterfactual assumption(s) relevant to a focused Micro view, reserving multi-assumption toggles for the global or reassembly causal chain.

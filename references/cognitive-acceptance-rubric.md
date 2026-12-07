@@ -2,6 +2,22 @@
 
 Judge the delivered experience by reader understanding and observed behavior. This rubric applies equally to bespoke implementations and starter-kit projects.
 
+## Unified acceptance protocol: Zero-knowledge learner walkthrough against ground truth
+
+Every deliverable must pass this unified end-to-end walkthrough before release:
+
+1. **Ground-truth side-by-side check:** Open the delivered single-file HTML alongside authoritative source material for the real target system (source repository, architecture specification or paper).
+2. **Zero-knowledge learner journey:** Follow the HTML's own guided path strictly as a first-time, zero-knowledge reader—from Global overview → spatial decomposition → each focused Micro lens and counterfactual switch → closed-loop reassembly → evidence drawer—while visually inspecting real screenshots of every page and key interaction state.
+3. **Audit across six core dimensions** to verify the explorer helps a newcomer rapidly grasp the developers' core ideas and genuine contributions:
+   - **Structure:** Is the central thesis unmistakable, are protagonist mechanisms clearly separated from supporting context, and does the reader always know which layer they occupy?
+   - **Interaction:** Is there one unambiguous primary navigation spine, are Case Thread playback and chapter steps synchronized, and do What-if switches and Micro controls behave intuitively without duplicate chrome or dead links?
+   - **Prose:** Does every card, annotation and summary read like a rational engineer explaining face-to-face—clear and accessible without compressed jargon, stacked slogans or cryptic shorthand?
+   - **Logic & Ground-Truth Fidelity:** Verified against the real project, is the causal chain (`problem → why naive approaches fail → core mechanism → split rationale → downstream handoff`) rigorous without fabricated claims or overstated guarantees?
+   - **Visual Comprehension:** Do diagrams, structural/state/probe visuals and live motion make the mechanism legible at a glance rather than hiding concepts inside decorative boxes?
+   - **Layered Reveal:** Does the progression from Macro → spatial layers → selective Micro depth → reassembly unfold smoothly without upfront overload or cookie-cutter module repetition?
+
+If any single dimension blocks a zero-knowledge reader from smoothly grasping the core contribution, the deliverable fails acceptance—diagnose the root defect, repair it, and re-verify the affected states.
+
 ## Five cognitive questions
 
 1. **Global meaning:** Can the reader state the central thesis, distinguish protagonist contributions from supporting context, and follow one concrete input toward an outcome?

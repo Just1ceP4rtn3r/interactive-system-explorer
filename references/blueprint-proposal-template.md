@@ -1,14 +1,20 @@
 # Phase 4 blueprint alignment checklist
 
-Use this checklist to make consequential choices reviewable. Keep the proposal proportional to the task; a locked brief or earlier approval already resolves the corresponding choices.
+Use this checklist before implementation to pre-check the plan as a **zero-knowledge learner** against authoritative project ground truth across all six acceptance dimensions, and to surface only open material choices. A locked brief or earlier approval already resolves corresponding items.
 
-- **Audience and thesis:** What should the reader understand, and what prior knowledge can be assumed?
-- **Evidence:** Which claims are sourced facts, and which cases or outcomes are illustrative?
-- **Global narrative:** How do overview, spatial decomposition, mechanism exploration, Case Thread and reassembly connect?
-- **Selective depth:** Which protagonists need concrete anatomy, transformation rationale, artifact inspection and downstream handoff? Which supporting modules can remain concise?
-- **Representation:** What metaphor best reveals each mechanism? How will the views differ without fragmenting the design language?
-- **Case and counterfactual:** Which concrete input is followed, what assumption can change, and what visible consequence should result?
-- **Interaction and context:** How will readers navigate, retain orientation, inspect evidence and use keyboard or reduced-motion alternatives?
-- **Implementation choice:** Is bespoke HTML or the optional starter kit a better fit for the project's constraints? Which assets need bundling?
-- **Acceptance and delivery:** Which pages, sub-views and states need screenshot review, at what viewport sizes, and where should the artifact and evidence be delivered?
-- **Open decisions:** Identify only unresolved material choices needing user input; proceed autonomously on routine implementation details.
+## Six-dimension pre-flight (Zero-knowledge learner × Ground truth)
+
+- **Structure:** Is the central thesis sharp, are protagonist mechanisms clearly separated from supporting modules, and is layer orientation unmistakable?
+- **Interaction:** Is there one primary navigation spine (no competing directory bars), synchronized Case Thread / chapter progression, and contextual What-if scoping per Micro view?
+- **Prose:** Will every card and annotation read like a clear, rational engineer explaining from first principles—zero compressed jargon or cryptic slogans?
+- **Logic & Ground-Truth Fidelity:** Verified against the real repository/paper/spec, is each causal chain (`pain point → naive failure → core mechanism → split rationale → downstream handoff`) accurate without fabrication?
+- **Visual Comprehension:** Does each planned diagram, state/probe view or animation reveal causal behavior directly rather than boxing prose?
+- **Layered Reveal:** Do overview, spatial decomposition, selective Micro depth, Case Thread and reassembly unfold smoothly without overload or repeated templates?
+
+## Scope & delivery alignment
+
+- **Evidence:** Which claims are sourced facts from real system material, and which cases or outcomes are illustrative?
+- **Case and counterfactual:** Which concrete input is traced end-to-end, what assumption toggles in each context, and what visible consequence results?
+- **Implementation choice:** Is bespoke HTML or the optional starter kit a better fit for the project's constraints? Which assets need bundling for offline use?
+- **Acceptance and delivery:** Which pages, sub-views and interaction states need real screenshot review against ground truth, at what viewport sizes, and where should the artifact and evidence be delivered?
+- **Open decisions:** Identify only unresolved material choices needing user input; proceed autonomously on routine details.

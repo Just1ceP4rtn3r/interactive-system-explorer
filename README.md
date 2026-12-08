@@ -9,7 +9,7 @@ Requires Node 20.19+ and Chromium.
     node scripts/build_explorer.mjs --project examples/minimal-demo --out /path/to/demo.html
     node scripts/verify_explorer.mjs --html /path/to/demo.html --out-dir /path/to/captures --report /path/to/report.json
 
-The verifier uses /usr/bin/google-chrome when available; otherwise run npx playwright install chromium. Open the resulting HTML directly with file://. No server is needed. Keep generated artifacts outside the repository.
+The verifier uses /usr/bin/google-chrome when available; otherwise run npx playwright install chromium. Without Node, or for bespoke explorers that do not use the kit hooks, scripts/verify_bespoke.py runs the same runtime, network and layout checks through Python Playwright and captures every spine view plus named interaction states (see its docstring). Open the resulting HTML directly with file://. No server is needed. Keep generated artifacts outside the repository.
 
 ## Architecture
 

@@ -13,8 +13,8 @@ Use this checklist before implementation to pre-check the plan as a **zero-knowl
 
 ## Scope & delivery alignment
 
-- **Evidence:** Which claims are sourced facts from real system material, and which cases or outcomes are illustrative?
-- **Case and counterfactual:** Which concrete input is traced end-to-end, what assumption toggles in each context, and what visible consequence results?
+- **Evidence:** Which claims are sourced facts from real system material, and which cases or outcomes are illustrative? Is the source list current against the latest authoritative version? What is the counting unit of every planned number, and which numbers must never be summed or compared? Which run and date produced each Case Thread artifact?
+- **Case and counterfactual:** Which concrete input is traced end-to-end, what assumption toggles in each context, and what visible consequence results? If the authoritative running example and the inspectable case differ, how does the explorer bridge them? Which consequences are executed and which are inferred?
 - **Implementation choice:** Is bespoke HTML or the optional starter kit a better fit for the project's constraints? Which assets need bundling for offline use?
 - **Acceptance and delivery:** Which pages, sub-views and interaction states need real screenshot review against ground truth, at what viewport sizes, and where should the artifact and evidence be delivered?
 - **Open decisions:** Identify only unresolved material choices needing user input; proceed autonomously on routine details.

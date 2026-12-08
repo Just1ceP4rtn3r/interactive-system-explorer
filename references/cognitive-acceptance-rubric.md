@@ -18,6 +18,8 @@ Every deliverable must pass this unified end-to-end walkthrough before release:
 
 If any single dimension blocks a zero-knowledge reader from smoothly grasping the core contribution, the deliverable fails acceptance—diagnose the root defect, repair it, and re-verify the affected states.
 
+Record the outcome as an acceptance report: one pass / partial / fail verdict per dimension, the screenshots it rests on, and the remaining defects. A "partial" in any dimension means the deliverable is not yet accepted, and the delivery message must say so.
+
 ## Five cognitive questions
 
 1. **Global meaning:** Can the reader state the central thesis, distinguish protagonist contributions from supporting context, and follow one concrete input toward an outcome?
@@ -36,17 +38,25 @@ Reject abstract protagonist views consisting only of opaque totals or text boxes
 
 Read page cards, Micro annotations and summaries as an engineer explaining the system to a peer. Prose must make clear what problem occurs, why naive approaches miss it, how the design works, why it is structured this way, and what feeds downstream. Fail the copy quality gate if compressed jargon, stacked slogans or riddle-like shorthand force readers to guess the author's intent.
 
+The five questions are a content checklist, not a visible template. Fail the gate when every chapter repeats the same five headed paragraphs, when a chapter's first screen is mostly text, or when the key finding sits below the fold. Lead with the one or two sentences the reader needs at that moment and disclose the rest on demand. Define domain terms and abbreviations (tool names, lattice symbols, IR types) at first use, inline or by hover.
+
 ## Spatial depth and kinetic reassembly
 
-Spatial decomposition should reveal responsibility and dependency while preserving module identity. Projected planes, labels and connections remain legible without unintended overlaps or clipping. Reassembly visibly reconnects local mechanisms to the end-to-end claim. Depth and motion should explain relationships, with a coherent reduced-motion alternative.
+Spatial decomposition should reveal responsibility and dependency while preserving module identity. A layered overview whose layers hold only text labels is decoration: show the case's actual artifacts entering, crossing and leaving each layer. Projected planes, labels and connections remain legible without unintended overlaps or clipping. Reassembly visibly reconnects local mechanisms to the end-to-end claim. Depth and motion should explain relationships, with a coherent reduced-motion alternative.
 
 ## Zero duplicate chrome and usable context
 
-Audit for **no competing directory bars**: keep one primary chapter/view spine (e.g., a left GEM rail) without duplicated module trees across top bars, stage headers or sidebars, and omit redundant stage-top module/breadcrumb bars when the primary spine stays visible so the mechanism canvas breathes. Keep one Case Thread timeline synchronized with the chapter spine, with a clear synchronized chapter/case indicator across Guided chapter progression and local Explore scrubbing/inspection. Scope counterfactual switches contextually per Micro module (reserving multi-assumption toggles for global or reassembly causal chains). Transport, counterfactual controls and reset each have one clear home; keyboard focus, action labels and hierarchy remain clear and usable.
+Audit for **no competing directory bars**: keep one primary chapter/view spine (e.g., a left GEM rail) without duplicated module trees across top bars, stage headers or sidebars, and omit redundant stage-top module/breadcrumb bars when the primary spine stays visible so the mechanism canvas breathes. Keep one Case Thread timeline synchronized with the chapter spine, with a clear synchronized chapter/case indicator across Guided chapter progression and local Explore scrubbing/inspection. Scope counterfactual switches contextually per Micro module (reserving multi-assumption toggles for global or reassembly causal chains). Transport, counterfactual controls and reset each have one clear home: fail the audit when a chapter carries its own play, replay or step-through button alongside the Case Thread transport, or when in-content buttons duplicate spine navigation. Every Micro view keeps a persistent minimap or context strip naming the current layer and the case's position; keyboard focus, action labels and hierarchy remain clear and usable.
 
 ## Factual provenance discipline
 
 Verified claims have discoverable sources; synthetic cases and illustrative outcomes remain visibly distinguishable. Use human-readable evidence labels. Full citations and verbose source paths belong in a discreet drawer, popover or equivalent secondary surface, not repeated disclaimers across the visual stage. Do not imply that an illustration is measured evidence or that a demonstration establishes a stronger guarantee than its sources support.
+
+- **Counting units:** Every number names its unit (candidates, obligations, monitors, root causes, findings, test cases). Never place numbers with different units side by side as if they were comparable or additive, and never sum them.
+- **Artifact timeline:** When the Case Thread stitches artifacts from more than one run, show each artifact's run or date and disclose any ordering gap, such as a downstream stage that ran before the upstream rerun it appears to consume.
+- **Source currency:** Check claims against the current authoritative version; when a brief cites an older draft, follow the current one and say where they differ.
+- **Inferred counterfactuals:** A What-if consequence derived from rules or source reading rather than an executed run is labeled as inferred, next to the consequence itself.
+- **Leaky fixtures:** If a teaching fixture leaks its answer to a component under test (for example hint comments copied into an LLM prompt), state that the fixture demonstrates the mechanism but cannot measure that component's accuracy.
 
 ## Offline portability and runtime behavior
 
